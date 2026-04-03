@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="bg"></div>
+
+  <main class="page-shell">
+    <section class="surface auth-surface">
+      <header class="auth-header">
+        <div class="brand-mark">BT</div>
+        <div>
+          <p class="eyebrow">Create account</p>
+          <h1>Brain Tumor Detection</h1>
+          <p class="page-subtitle">Register once to access the prediction dashboard.</p>
+        </div>
+      </header>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input
+            type="text"
+            name="username"
+            placeholder="Choose a username"
+            autocomplete="username"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn auth-btn">Register</button>
+      </form>
+
+      <p class="switch-link">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

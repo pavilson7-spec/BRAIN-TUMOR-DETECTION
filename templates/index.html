@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+  <div class="bg"></div>
+
+  <main class="page-shell">
+    <section class="surface dashboard-surface">
+      <header class="hero">
+        <div class="brand-row">
+          <div class="brand-mark">BT</div>
+          <div>
+            <p class="eyebrow">Brain MRI Analyzer</p>
+            <h1>Brain Tumor Detection</h1>
+            <p class="page-subtitle">
+              Welcome, {{ username }}. Upload an MRI scan to get a model prediction.
+            </p>
+          </div>
+        </div>
+
+        <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+      </header>
+
+      <section class="dashboard-grid">
+        <div class="upload-panel">
+          <label class="upload">
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp"
+            />
+            <div class="upload-ui">
+              <div class="icon">MRI</div>
+              <div>
+                <p class="title">Click to upload MRI image</p>
+                <p class="hint">
+                  PNG, JPG, JPEG, BMP, WEBP. The image is resized to 150 x 150 before prediction.
+                </p>
+              </div>
+            </div>
+          </label>
+
+          <div class="preview">
+            <img id="previewImg" alt="MRI preview" />
+            <div class="empty" id="emptyBox">
+              <p>Image preview will appear here</p>
+            </div>
+          </div>
+
+          <button id="predictBtn" class="btn" type="button" disabled>
+            <span id="btnText">Predict</span>
+            <span class="arrow">-&gt;</span>
+          </button>
+        </div>
+
+        <div class="result-panel">
+          <p class="panel-label">Prediction</p>
+
+          <div class="result">
+            <p id="status" class="status"></p>
+
+            <div class="result-row">
+              <h2 id="output"></h2>
+              <span id="pill" class="pill" style="display:none;"></span>
+            </div>
+
+            <p class="small" id="note"></p>
+          </div>
+
+          <div class="info-card">
+            <h3>How it works</h3>
+            <ul class="info-list">
+              <li>Upload a single brain MRI image.</li>
+              <li>The model resizes and normalizes the image automatically.</li>
+              <li>Use the result as a screening aid only.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

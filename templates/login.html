@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="bg"></div>
+
+  <main class="page-shell">
+    <section class="surface auth-surface">
+      <header class="auth-header">
+        <div class="brand-mark">BT</div>
+        <div>
+          <p class="eyebrow">Secure access</p>
+          <h1>Brain Tumor Detection</h1>
+          <p class="page-subtitle">Sign in to continue to the prediction dashboard.</p>
+        </div>
+      </header>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn auth-btn">Login</button>
+      </form>
+
+      <p class="switch-link">
+        New user? <a href="{{ url_for('register') }}">Create an account</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
